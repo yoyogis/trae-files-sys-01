@@ -10,6 +10,9 @@ const http = require('http');
 // JWT密钥
 const JWT_SECRET = 'your-secret-key-change-this';
 
+const app = express();
+const PORT = 3000;
+
 // 创建HTTP服务器
 const server = http.createServer(app);
 
@@ -18,9 +21,6 @@ const io = new Server(server);
 
 // 跟踪在线用户
 const onlineUsers = new Map();
-
-const app = express();
-const PORT = 3000;
 
 // 创建uploads目录
 const uploadDir = path.join(__dirname, 'uploads');
@@ -314,3 +314,6 @@ io.on('connection', (socket) => {
 server.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
 });
+
+// 导出app对象用于测试
+module.exports = app;

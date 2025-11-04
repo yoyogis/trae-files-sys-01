@@ -316,9 +316,13 @@ function uploadFile() {
     const uploadPromises = Array.from(files).map(file => {
         const formData = new FormData();
         formData.append('file', file);
+        formData.append('isPublic', isPublicCheckbox.checked);
 
         return fetch('/api/upload', {
             method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${token}`
+            },
             body: formData
         }).then(response => response.json());
     });
@@ -494,6 +498,7 @@ function saveFile(fileId, content) {
         method: 'PUT',
         headers: {
             'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
         },
         body: JSON.stringify({ content })
     })
@@ -538,7 +543,10 @@ function deleteFile(fileId) {
     showLoading();
 
     fetch(`/api/files/${fileId}`, {
-        method: 'DELETE'
+        method: 'DELETE',
+        headers: {
+            'Authorization': `Bearer ${token}`
+        }
     })
         .then(response => response.json())
         .then(result => {
