@@ -11,13 +11,66 @@
 </head>
 <body>
     <div class="container">
+        <!-- 登录/注册表单 -->
+        <div id="authModal" class="modal">
+            <div class="modal-content">
+                <div class="auth-tabs">
+                    <button class="tab-btn active" data-tab="login">登录</button>
+                    <button class="tab-btn" data-tab="register">注册</button>
+                </div>
+                <div class="auth-content">
+                    <!-- 登录表单 -->
+                    <div id="loginForm" class="auth-form active">
+                        <h2>用户登录</h2>
+                        <div class="form-group">
+                            <label for="loginUsername">用户名</label>
+                            <input type="text" id="loginUsername" placeholder="请输入用户名">
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">密码</label>
+                            <input type="password" id="loginPassword" placeholder="请输入密码">
+                        </div>
+                        <button class="btn btn-primary" id="loginBtn">登录</button>
+                        <div class="error-message" id="loginError"></div>
+                    </div>
+                    <!-- 注册表单 -->
+                    <div id="registerForm" class="auth-form">
+                        <h2>用户注册</h2>
+                        <div class="form-group">
+                            <label for="registerUsername">用户名</label>
+                            <input type="text" id="registerUsername" placeholder="请输入用户名">
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword">密码</label>
+                            <input type="password" id="registerPassword" placeholder="请输入密码">
+                        </div>
+                        <div class="form-group">
+                            <label for="registerConfirmPassword">确认密码</label>
+                            <input type="password" id="registerConfirmPassword" placeholder="请确认密码">
+                        </div>
+                        <button class="btn btn-primary" id="registerBtn">注册</button>
+                        <div class="error-message" id="registerError"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
         <header class="header">
             <h1><i class="fa fa-folder-open"></i> 文件管理系统</h1>
+            <div class="user-info">
+                <span id="usernameDisplay"></span>
+                <button class="btn btn-secondary" id="logoutBtn">退出登录</button>
+            </div>
             <div class="upload-btn-wrapper">
                 <button class="btn btn-primary" id="uploadBtn">
                     <i class="fa fa-upload"></i> 上传文件
                 </button>
                 <input type="file" id="fileInput" multiple>
+                <div class="upload-options">
+                    <label for="isPublic">
+                        <input type="checkbox" id="isPublic"> 公开文件
+                    </label>
+                </div>
             </div>
         </header>
 
