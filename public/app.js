@@ -18,10 +18,38 @@ const cancelEditBtn = document.getElementById('cancelEditBtn');
 const closePreview = document.querySelector('.close');
 const closeEdit = document.querySelector('.close-edit');
 
-let currentFile = null;
+// 认证相关DOM元素
+const authModal = document.getElementById('authModal');
+const loginBtn = document.getElementById('loginBtn');
+const registerBtn = document.getElementById('registerBtn');
+const logoutBtn = document.getElementById('logoutBtn');
+const usernameDisplay = document.getElementById('usernameDisplay');
+const isPublicCheckbox = document.getElementById('isPublic');
 
-// 页面加载时加载文件列表
-window.addEventListener('load', loadFiles);
+// 表单元素
+const loginUsername = document.getElementById('loginUsername');
+const loginPassword = document.getElementById('loginPassword');
+const registerUsername = document.getElementById('registerUsername');
+const registerPassword = document.getElementById('registerPassword');
+const registerConfirmPassword = document.getElementById('registerConfirmPassword');
+
+// 错误信息
+const loginError = document.getElementById('loginError');
+const registerError = document.getElementById('registerError');
+
+// 标签按钮
+const tabBtns = document.querySelectorAll('.tab-btn');
+
+let currentFile = null;
+let currentUser = null;
+let token = null;
+let socket = null;
+
+// 页面加载时检查登录状态
+window.addEventListener('load', () => {
+    checkAuth();
+    initSocket();
+});
 
 // 上传按钮点击事件
 uploadBtn.addEventListener('click', () => {
@@ -53,10 +81,172 @@ window.addEventListener('click', (event) => {
     }
 });
 
+// 检查认证状态
+function checkAuth() {
+    token = localStorage.getItem('token');
+    currentUser = JSON.parse(localStorage.getItem('user'));
+    
+    if (token && currentUser) {
+        // 已登录
+        authModal.style.display = 'none';
+        usernameDisplay.textContent = `欢迎, ${currentUser.username}`;
+        loadFiles();
+    } else {
+        // 未登录
+        authModal.style.display = 'block';
+    }
+}
+
+// 登录
+function login() {
+    const username = loginUsername.value.trim();
+    const password = loginPassword.value;
+    
+    if (!username || !password) {
+        loginError.textContent = '请输入用户名和密码';
+        return;
+    }
+    
+    showLoading();
+    
+    fetch('/api/login', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ username, password })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.error) {
+            loginError.textContent = data.error;
+        } else {
+            token = data.token;
+            currentUser = data.user;
+            localStorage.setItem('token', token);
+            localStorage.setItem('user', JSON.stringify(currentUser));
+            authModal.style.display = 'none';
+            usernameDisplay.textContent = `欢迎, ${currentUser.username}`;
+            loadFiles();
+            // 通知Socket.io登录
+            if (socket) {
+                socket.emit('login', currentUser);
+            }
+        }
+    })
+    .catch(error => {
+        console.error('Error logging in:', error);
+        loginError.textContent = '登录失败，请重试';
+    })
+    .finally(() => {
+        hideLoading();
+    });
+}
+
+// 注册
+function register() {
+    const username = registerUsername.value.trim();
+    const password = registerPassword.value;
+    const confirmPassword = registerConfirmPassword.value;
+    
+    if (!username || !password || !confirmPassword) {
+        registerError.textContent = '请填写所有字段';
+        return;
+    }
+    
+    if (password !== confirmPassword) {
+        registerError.textContent = '两次输入的密码不一致';
+        return;
+    }
+    
+    showLoading();
+    
+    fetch('/api/register', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ username, password })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.error) {
+            registerError.textContent = data.error;
+        } else {
+            // 注册成功后自动登录
+            token = data.token;
+            currentUser = data.user;
+            localStorage.setItem('token', token);
+            localStorage.setItem('user', JSON.stringify(currentUser));
+            authModal.style.display = 'none';
+            usernameDisplay.textContent = `欢迎, ${currentUser.username}`;
+            loadFiles();
+            // 通知Socket.io登录
+            if (socket) {
+                socket.emit('login', currentUser);
+            }
+        }
+    })
+    .catch(error => {
+        console.error('Error registering:', error);
+        registerError.textContent = '注册失败，请重试';
+    })
+    .finally(() => {
+        hideLoading();
+    });
+}
+
+// 退出登录
+function logout() {
+    token = null;
+    currentUser = null;
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    authModal.style.display = 'block';
+    fileList.innerHTML = '';
+    usernameDisplay.textContent = '';
+    // 断开Socket.io连接
+    if (socket) {
+        socket.disconnect();
+        socket = null;
+    }
+}
+
+// 切换标签
+function switchTab(tabName) {
+    // 移除所有活动类
+    tabBtns.forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.auth-form').forEach(form => form.classList.remove('active'));
+    
+    // 添加当前活动类
+    event.target.classList.add('active');
+    document.getElementById(`${tabName}Form`).classList.add('active');
+    
+    // 清空错误信息
+    loginError.textContent = '';
+    registerError.textContent = '';
+}
+
+// 初始化Socket.io
+function initSocket() {
+    socket = io();
+    
+    // 监听新的公开文件
+    socket.on('newPublicFile', (file) => {
+        console.log('New public file:', file);
+        loadFiles();
+        showSuccess('有新的公开文件上传');
+    });
+}
+
 // 加载文件列表
 function loadFiles() {
     showLoading();
-    fetch('/api/files')
+    fetch('/api/files', {
+        headers: {
+            'Authorization': `Bearer ${token}`
+        }
+    })
         .then(response => response.json())
         .then(files => {
             renderFileList(files);
