@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML测试文件</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #ffd700;
+            margin-bottom: 30px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        h2 {
+            color: #90caf9;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 10px;
+        }
+        .button {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #2196f3;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 5px;
+            transition: background 0.3s ease;
+        }
+        .button:hover {
+            background: #1976d2;
+        }
+        .code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .list {
+            list-style-type: none;
+            padding: 0;
+        }
+        .list li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .list li:last-child {
+            border-bottom: none;
+        }
+        .list li::before {
+            content: '✨ ';
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 HTML文件预览测试</h1>
+        
+        <div class="card">
+            <h2>📋 测试内容</h2>
+            <p>这是一个用于测试文件管理系统中HTML文件预览功能的示例文件。</p>
+            <p>本文件包含以下HTML特性：</p>
+            <ul class="list">
+                <li>HTML5语义化标签</li>
+                <li>内联CSS样式</li>
+                <li>CSS3动画和过渡效果</li>
+                <li>响应式设计</li>
+                <li>各种HTML元素</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>🎨 样式展示</h2>
+            <p>这个页面使用了现代化的CSS设计，包括：</p>
+            <ul>
+                <li>渐变背景</li>
+                <li>玻璃态效果（Glassmorphism）</li>
+                <li>悬停动画</li>
+                <li>圆角和阴影</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>🔧 交互元素</h2>
+            <p>以下是一些常见的交互元素：</p>
+            <a href="#" class="button">按钮1</a>
+            <a href="#" class="button">按钮2</a>
+            <a href="#" class="button">按钮3</a>
+        </div>
+
+        <div class="card">
+            <h2>💻 代码展示</h2>
+            <p>这是一个代码示例：<span class="code">&lt;div class="example"&gt;Hello&lt;/div&gt;</span></p>
+        </div>
+
+        <div class="card">
+            <h2>📝 表单元素</h2>
+            <form>
+                <label for="name">姓名：</label>
+                <input type="text" id="name" name="name" placeholder="请输入姓名">
+                <br><br>
+                <label for="email">邮箱：</label>
+                <input type="email" id="email" name="email" placeholder="请输入邮箱">
+                <br><br>
+                <input type="submit" value="提交" class="button">
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>🎬 媒体支持</h2>
+            <p>文件管理系统支持各种媒体文件的预览：</p>
+            <ul>
+                <li>图片：JPG、PNG、GIF等</li>
+                <li>音频：MP3、WAV等</li>
+                <li>视频：MP4、TS等</li>
+                <li>PDF文档</li>
+                <li>Office文档</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>📱 响应式设计</h2>
+            <p>这个页面在不同设备上都能很好地显示，包括：</p>
+            <ul>
+                <li>桌面电脑</li>
+                <li>平板电脑</li>
+                <li>移动设备</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 2px solid rgba(255, 255, 255, 0.3);">
+            <p>✅ HTML文件预览功能正常工作！</p>
+            <p>感谢使用文件管理系统！</p>
+        </div>
+    </div>
+</body>
+</html>
